@@ -1,0 +1,58 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg bg-success">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Navbar</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link active" href="/login">Login</a>
+                        <a class="nav-link active" href="/signup">SignUp</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="container">
+            <h1 class="text-center">Sign Up</h1>
+            <form action="/register" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="productname" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="productname" name="name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productdescription" class="form-label">Email</label>
+                    <input type="text" class="form-control" id="productdescription" name="email">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productcatagory" class="form-label">Phone</label>
+                    <input type="text" class="form-control" id="productcatagory" name="phone">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productcatagor" class="form-label">Password</label>
+                    <input type="text" class="form-control" id="productcatagor" name="password">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productimages" class="form-label">Upload Image</label>
+                    <input type="file" class="form-control" id="productimages" name="image">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+
+
+        <%- include('./layout/foot')%>
