@@ -7,7 +7,7 @@ const AccessTokenCheck = async (req, res, next) => {
 
     if (accessToken && refreshToken) {
         const accessTokendecoded = jwt.verify(accessToken, process.env.JWT_SECRET);
-        console.log("access", accessTokendecoded)
+        // console.log("access", accessTokendecoded)
         if (!accessTokendecoded) {
             console.log("can't verify access token")
             const refreshTokendecoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);

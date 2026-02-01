@@ -1,0 +1,78 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <div>
+            <nav class="navbar navbar-expand-lg bg-success">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Navbar</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                        <div class="navbar-nav ms-auto">
+                            <a class="nav-link active" href="/dashboard">Dashboard</a>
+                            <% if (role==='admin' ) { %>
+                                <a class="nav-link active" href="/list">All Users</a>
+                                <% } else if (role==='manager' ) { %>
+                                    <a class="nav-link active" href="/managerlist">Users</a>
+                                    <% } %>
+
+
+
+                                        <a class="nav-link active" href="/profile">Profile</a>
+                                        <a class="nav-link active" href="/logout">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h1 class="text-center">Sign Up</h1>
+                <form action="/updateblog" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="productname" class="form-label">Blog Title</label>
+                        <input type="text" class="form-control" id="productname" name="blogTitle"
+                            value="<%=blog.blogTitle%>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productdescription" class="form-label">Blog Author</label>
+                        <input type="text" class="form-control" id="productdescription" name="blogAuthor"
+                            value="<%= user ? user.name : '' %>" ">
+                    </div>
+
+                    <div class=" mb-3">
+                        <label for="productcatagory" class="form-label">Blog Description</label>
+                        <input type="text" class="form-control" id="productcatagory" name="blogDescription"
+                            value="<%=blog.blogDescription%>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productimages" class="form-label">Upload Image</label>
+                        <input type="file" class="form-control" id="productimages" name="blogImage">
+                    </div>
+
+                    <div class="d-flex gap-5 mb-3">
+                        <% blog.blogImage.map(imgs=> { %>
+                            <div>
+                                <img src="<%= imgs.url %>" alt="" width="300px" height="250px">
+                            </div>
+                            <% }) %>
+                    </div>
+
+                    <input type="hidden" value="<%=blog._id%>" name="blogId">
+
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+            </div>
+        </div>
+
+
+        <%- include('./layout/foot')%>

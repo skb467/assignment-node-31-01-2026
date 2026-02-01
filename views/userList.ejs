@@ -16,10 +16,16 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav ms-auto">
-                        <a class="nav-link active" href="/dashboard">Dashboard</a>
-                        <% if (role==='admin' ) { %>
-                            <a class="nav-link active" href="/list">All Users</a>
-                            <% } %>
+                       <a class="nav-link active" href="/dashboard">Dashboard</a>
+
+                    <% if (role==='user' ) { %>
+                        <a class="nav-link active" href="/myblogs">My Blogs</a>
+                        <% } %>
+
+                            <% if (role==='admin' ) { %>
+                                <a class="nav-link active" href="/list">All Users</a>
+                                <a class="nav-link active" href="/allblog">All Blogs</a>
+                                <% } %>
                                 <a class="nav-link active" href="/profile">Profile</a>
                                 <a class="nav-link active" href="/logout">Logout</a>
                     </div>
@@ -73,13 +79,8 @@
 
                                 </td>
                                 <!-- <td><a href="/approveuser/<%=item._id%>" class="btn btn-info">Approve</a></td> -->
-                                 <td><a href="/admin/edit/<%= item._id %>" class="btn btn-info">Edit</a></td>
-                                <% if (!item.is_verified) { %>
-                                    <td><a href="/approveuser/<%= item._id %>" class="btn btn-info">Make Manager</a>
-                                    </td>
-                                    <% } %>
-
-                                        <td><a href="/deleteuser/<%=item._id%>" class="btn btn-danger">Delete</a></td>
+                                <td><a href="/admin/edit/<%= item._id %>" class="btn btn-info">Edit</a></td>
+                                <td><a href="/deleteuser/<%=item._id%>" class="btn btn-danger">Delete</a></td>
                             </tr>
 
                             <%})%>

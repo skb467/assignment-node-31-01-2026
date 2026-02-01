@@ -1,0 +1,41 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg bg-success">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Navbar</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link active" href="/login">Login</a>
+                        <a class="nav-link active" href="/signup">SignUp</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="container">
+            <h1 class="text-center">Blogs</h1>
+            <% blog.map((item)=> { %>
+                <div class="mb-5">
+                    <h2><%= item.blogTitle %></h2>
+                    <span><%= item.blogAuthor %></span>&nbsp;&nbsp;&nbsp;<span><%= item.createdAt %></span>
+                    <div class="d-flex justify-content-center my-3">
+                        <img src="<%= item.blogImage[0].url %>" alt="" style="border: 1px solid red;" width="300px" height="300px">
+                    </div>
+                    <p><%= item.blogDescription %></p>
+                </div>
+                <% }) %>
+
+        </div>
+
+
+        <%- include('./layout/foot')%>

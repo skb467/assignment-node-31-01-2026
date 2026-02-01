@@ -17,10 +17,14 @@
                 <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                     <div class="navbar-nav ms-auto">
                         <a class="nav-link active" href="/dashboard">Dashboard</a>
-                        <% if (role==='admin' ) { %>
-                            <a class="nav-link active" href="/list">All Users</a>
-                            <% } else if (role==='manager' ) { %>
-                                <a class="nav-link active" href="/list">Users</a>
+
+                    <% if (role==='user' ) { %>
+                        <a class="nav-link active" href="/myblogs">My Blogs</a>
+                        <% } %>
+
+                            <% if (role==='admin' ) { %>
+                                <a class="nav-link active" href="/list">All Users</a>
+                                <a class="nav-link active" href="/allblog">All Blogs</a>
                                 <% } %>
                                 <a class="nav-link active" href="/profile">Profile</a>
                                 <a class="nav-link active" href="/logout">Logout</a>
@@ -30,22 +34,21 @@
         </nav>
         <div class="container">
 
-            <h1>User List</h1>
+            <h1>Blog List</h1>
+
             <table class="table">
                 <thead>
                     <tr>
                         <th scope="col">#</th>
                         <th scope="col">object id</th>
-                        <th scope="col">name</th>
-                        <th scope="col">email</th>
-                        <th scope="col">phone</th>
-                        <th scope="col">role</th>
-                        <th colspan="2" class="text-center">Action</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Author</th>
+                        <th scope="col" class="text-center">Action</th>
                     </tr>
                 </thead>
-                <% if (data.length> 0) { %>
+                <% if (blog.length> 0) { %>
                     <tbody>
-                        <% data.map((item, index)=> {%>
+                        <% blog.map((item, index)=> {%>
                             <tr>
                                 <th scope="row">
                                     <%= index + 1 %>
@@ -54,26 +57,12 @@
                                     <%= String(item._id).slice(-4)%>
                                 </td>
                                 <td>
-                                    <%= item.name%>
+                                    <%= item.blogTitle%>
                                 </td>
                                 <td>
-                                    <%= item.email%>
+                                    <%= item.blogAuthor%>
                                 </td>
-                                <td>
-                                    <%= item.phone%>
-                                </td>
-                                <td>
-                                    <% if (item.isAdmin) { %>
-                                        <span>Admin</span>
-                                        <% } else if (item.is_verified) { %>
-                                            <span>Manager</span>
-                                            <% } else { %>
-                                                <span>User</span>
-                                                <% } %>
-
-                                </td>
-                                <!-- <td><a href="/approveuser/<%=item._id%>" class="btn btn-info">Approve</a></td> -->
-                                 <td><a href="/manager/edit/<%= item._id %>" class="btn btn-info">Edit</a></td>
+                                <td><a href="/deleteblog/<%=item._id%>" class="btn btn-danger">Delete</a></td>
                             </tr>
 
                             <%})%>
@@ -81,7 +70,7 @@
                     <% } else { %>
                         <tbody>
                             <tr>
-                                <td colspan="7" class="text-center text-muted">No products found</td>
+                                <td colspan="6" class="text-center text-muted">No products found</td>
                             </tr>
                         </tbody>
                         <% } %>

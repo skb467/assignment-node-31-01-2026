@@ -11,33 +11,34 @@
 
 <body>
     <nav class="navbar navbar-expand-lg bg-success">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">Navbar</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                    <div class="navbar-nav ms-auto">
-                        <a class="nav-link active" href="/dashboard">Dashboard</a>
-                        <% if (role==='admin' ) { %>
-                            <a class="nav-link active" href="/list">All Users</a>
-                            <% } else if (role==='manager' ) { %>
-                                <a class="nav-link active" href="/managerlist">Users</a>
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link active" href="/dashboard">Dashboard</a>
+
+                    <% if (role==='user' ) { %>
+                        <a class="nav-link active" href="/myblogs">My Blogs</a>
+                        <% } %>
+
+                            <% if (role==='admin' ) { %>
+                                <a class="nav-link active" href="/list">All Users</a>
+                                <a class="nav-link active" href="/allblog">All Blogs</a>
                                 <% } %>
-
-
-
-                                    <a class="nav-link active" href="/profile">Profile</a>
-                                    <a class="nav-link active" href="/logout">Logout</a>
-                    </div>
+                                <a class="nav-link active" href="/profile">Profile</a>
+                                <a class="nav-link active" href="/logout">Logout</a>
                 </div>
             </div>
-        </nav>
+
+        </div>
+    </nav>
 
 
-    
+
     <div>
         <div class="container text-center d-flex align-items-center" style="height: 80vh;">
             <div class="row bg-dark-subtle mx-auto p-5 gap-5" style="width: 60%;">
@@ -47,9 +48,12 @@
                 </div>
                 <div class="col col-lg-7 d-flex align-items-center">
                     <div class="">
-                        <h5>Name: <%= data.name %></h5>
-                        <h5>E-Mail: <%= data.email %></h5>
-                        <h5>Phone: <%= data.phone %></h5>
+                        <h5>Name: <%= data.name %>
+                        </h5>
+                        <h5>E-Mail: <%= data.email %>
+                        </h5>
+                        <h5>Phone: <%= data.phone %>
+                        </h5>
                         <a href="/edit/<%= data._id %>" class="btn btn-primary">Edit</a>
                     </div>
                 </div>
